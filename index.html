@@ -51,7 +51,7 @@
   <!-- 6.1 Header -->
   <header class="site-header" role="banner" id="site-header">
     <div class="container header-inner">
-      <a href="#main-content" class="brand-wrapper" id="brand-link">
+      <a href="#main-content" class="brand-wrapper" id="brand-link" aria-current="page">
         <div class="brand-lockup">
           <span class="brand-wordmark">LPT-RC</span>
           <span class="brand-divider" aria-hidden="true"></span>
@@ -63,15 +63,16 @@
       </a>
 
       <!-- Mobile Menu Toggle Button -->
-      <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu" id="mobile-nav-toggle">
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu" id="mobile-nav-toggle">
         <span aria-hidden="true">☰</span> Menu
       </button>
 
-      <!-- Primary Navigation: Short main navigation of 6 items -->
+      <!-- Primary Navigation -->
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#research-question" class="nav-link" id="nav-question">Research Question</a></li>
           <li><a href="#model" class="nav-link" id="nav-model">Model</a></li>
+          <li><a href="projects.html" class="nav-link" id="nav-projects">Projects</a></li>
           <li><a href="#partnership" class="nav-link" id="nav-partnership">Partnership</a></li>
           <li><a href="#pilot" class="nav-link" id="nav-pilot">Pilot</a></li>
           <li><a href="#publications" class="nav-link" id="nav-publications">Publications</a></li>
@@ -88,34 +89,68 @@
       <div class="container">
         <span class="section-eyebrow" id="hero-eyebrow">FOUNDER-LED RESEARCH INITIATIVE</span>
         <h1 id="hero-heading">Operationalising and Testing a Generative Architecture of Personality</h1>
-        <p class="hero-subtitle">A proposed Russian–English feasibility pilot to be co-designed with a university partner</p>
-        
-        <div class="positioning-statement" id="hero-positioning">
-          Founder-led research initiative · University Academic Co-Lead sought · Pilot subject to joint design and funding
-        </div>
+        <p class="hero-subtitle">Help test Language Personality Theory across Russian and English.</p>
 
         <p class="hero-intro">
-          Can the proposed structural distinctions of Language Personality Theory be independently identified, operationalised, and reliably discriminated across Russian and English, including when rigorously tested against plausible alternative explanations? LPT-RC invites a university-based Academic Co-Lead to co-design and host an independent, preregistered feasibility pilot before resources are committed to downstream claims.
+          Can independent researchers identify the same psychological functions in everyday language? LPT-RC invites researchers to test the proposed distinctions against alternative explanations. You can contribute to one project or help a university team design the full feasibility study.
         </p>
 
         <div class="btn-group">
-          <a href="mailto:sergey.golubkov@innerdialectica.com?subject=LPT-RC%20Scientific%20Scoping%20Meeting" class="btn btn-primary" id="hero-meeting-btn">
+          <a href="projects.html" class="btn btn-primary" id="hero-projects-btn">
+            Explore research projects
+          </a>
+
+          <a href="mailto:sergey.golubkov@innerdialectica.com?subject=LPT-RC%20Scientific%20Scoping%20Meeting" class="btn btn-secondary" id="hero-meeting-btn">
             Request a Scientific Scoping Meeting
           </a>
-
-          <a href="https://doi.org/10.5281/zenodo.22727605" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="hero-manuscript-btn">
-            Read the 2026 Preprint on Zenodo
-          </a>
-
-          <a href="assets/LPT_RC_University_Concept_Note_v0.3.pdf" download="LPT_RC_University_Concept_Note_v0.3.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-concept-note-link" title="Download University Concept Note v0.3 (PDF)">
-            Download University Concept Note v0.3
-          </a>
         </div>
+
+        <p class="hero-resource-links">
+          <a href="https://doi.org/10.5281/zenodo.22727605" target="_blank" rel="noopener noreferrer" id="hero-manuscript-btn">Read the 2026 Preprint on Zenodo</a>
+          <span class="hero-link-sep" aria-hidden="true">·</span>
+          <a href="assets/LPT_RC_University_Concept_Note_v0.3.pdf" download="LPT_RC_University_Concept_Note_v0.3.pdf" target="_blank" rel="noopener noreferrer" id="hero-concept-note-link" title="Download University Concept Note v0.3 (PDF)">Download University Concept Note v0.3 (PDF)</a>
+        </p>
 
         <div>
           <span class="status-badge-compact" id="hero-status-statement">
             Founder-led research initiative · University Academic Co-Lead sought · Pilot subject to joint design and funding
           </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ways to Contribute -->
+    <section class="section section-tinted contribute-section" id="contribute" aria-labelledby="contribute-heading">
+      <div class="container">
+        <div class="section-header contribute-header">
+          <span class="section-eyebrow">Ways to Get Involved</span>
+          <h2 id="contribute-heading">How would you like to contribute?</h2>
+        </div>
+
+        <div class="grid-3 contribute-grid">
+          <div class="academic-card contribute-card">
+            <h3>Test a distinction</h3>
+            <p>Review Russian and English examples. Identify where wording, translation or context could explain a judgement.</p>
+            <p class="contribute-action">
+              <a href="projects.html#lpt-02">Review the bilingual project</a>
+            </p>
+          </div>
+
+          <div class="academic-card contribute-card">
+            <h3>Challenge a method</h3>
+            <p>Propose a competing explanation or help design a test that could change the theory.</p>
+            <p class="contribute-action">
+              <a href="projects.html#lpt-01">Explore the methods project</a>
+            </p>
+          </div>
+
+          <div class="academic-card contribute-card">
+            <h3>Suggest a dataset</h3>
+            <p>Know of a study with open-ended responses, repeated observations or self-ratings? Share its documentation.</p>
+            <p class="contribute-action">
+              <a href="projects.html#suggest-data">Suggest a data source</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -755,6 +790,10 @@
             </ul>
           </div>
         </div>
+
+        <p class="single-project-note" id="partnership-projects-link">
+          Prefer to contribute to one project? <a href="projects.html">Browse research opportunities.</a>
+        </p>
       </div>
     </section>
 
@@ -1288,6 +1327,19 @@
               </p>
             </div>
           </details>
+
+          <!-- Question 9 -->
+          <details class="faq-item" id="faq-item-9">
+            <summary class="faq-question">
+              <span>Can I contribute to a single project?</span>
+              <span class="faq-icon" aria-hidden="true">▼</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. You can review a set of examples, propose an alternative analysis or suggest a documented data source. <a href="projects.html">Choose a project</a> and describe the contribution you have in mind. We agree the scope, responsibilities and credit before work begins.
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1316,18 +1368,30 @@
               />
             </div>
             <div class="founder-portrait-caption">
-              <span style="font-weight: 600; color: var(--color-navy);">Sergey V. Golubkov, Ph.D.</span>
+              <span style="font-weight: 600; color: var(--color-navy);">Sergey V. Golubkov, PhD, BCC</span>
               <br />
               <span style="font-size: 0.75rem; color: var(--color-teal);">
                 Founder and Theoretical Lead, LPT-RC
               </span>
+            </div>
+            <div class="founder-credential-badge">
+              <img
+                src="assets/bcc_logo.png"
+                alt="Board Certified Coach (BCC) credential"
+                width="359"
+                height="99"
+                loading="lazy"
+                decoding="async"
+                class="founder-bcc-logo"
+                id="founder-bcc-logo"
+              />
             </div>
           </div>
 
           <!-- Right Column: Identity, Biography, Selected Background, Links -->
           <div class="founder-bio-col">
             <div class="founder-name-title">
-              <h3 class="founder-name">Sergey V. Golubkov, Ph.D.</h3>
+              <h3 class="founder-name">Sergey V. Golubkov, PhD, BCC</h3>
               <div class="founder-role">
                 Independent Researcher
                 <br />
@@ -1538,6 +1602,10 @@
             Download University Concept Note v0.3
           </a>
         </div>
+
+        <p class="single-project-note single-project-note-centered" id="contact-projects-link">
+          Prefer to contribute to one project? <a href="projects.html">Browse research opportunities.</a> A single-project enquiry requires no meeting commitment.
+        </p>
       </div>
     </section>
   </main>
@@ -1553,12 +1621,16 @@
             Founder-led independent research initiative seeking university collaboration to test a candidate generative architecture of personality through open, cross-linguistic research.
           </p>
           <p style="color: #92cbd0; font-size: 0.8125rem; margin-top: 0.5rem;">
-            Contact: <a href="mailto:sergey.golubkov@innerdialectica.com?subject=LPT-RC%20Research%20Enquiry" style="color: #ffffff; text-decoration: underline;">sergey.golubkov@innerdialectica.com</a>
+            Contact: <a href="mailto:sergey.golubkov@innerdialectica.com?subject=LPT-RC%20Research%20Enquiry" class="selectable-email-footer">sergey.golubkov@innerdialectica.com</a>
           </p>
         </div>
 
         <nav aria-label="Footer links">
           <ul class="footer-links-list">
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html#resources">Data resources</a></li>
+            <li><a href="projects.html#toolkit">Research toolkit</a></li>
+            <li><a href="projects.html#collaborate">Collaborate</a></li>
             <li><a href="https://doi.org/10.5281/zenodo.22727605" target="_blank" rel="noopener noreferrer">2026 scientific manuscript</a></li>
             <li><a href="https://doi.org/10.2224/sbp.2002.30.6.571" target="_blank" rel="noopener noreferrer">2002 foundational article</a></li>
             <li><a href="https://webspace.ship.edu/cgboer/golubkov.html" target="_blank" rel="noopener noreferrer">2003 Boeree commentary</a></li>

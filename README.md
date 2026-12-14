@@ -82,6 +82,7 @@ To host the website under `https://lpt-research.github.io/`:
 3. Click the **Add file** button near the top right, then select **Upload files**.
 4. Drag and drop all the files from this folder directly into GitHub:
    - `index.html` (must be at the root of the repository)
+   - `projects.html` (root-level research project directory)
    - `styles.css`
    - `script.js`
    - `favicon.svg`
@@ -89,7 +90,7 @@ To host the website under `https://lpt-research.github.io/`:
    - `robots.txt`
    - `sitemap.xml`
    - `README.md`
-   - `assets/` folder (containing `LPT_RC_University_Concept_Note_v0.3.pdf`)
+   - `assets/` folder (containing `LPT_RC_University_Concept_Note_v0.3.pdf` and `Sergey_Golubkov_Academic_CV.pdf`)
 5. In the commit message box at the bottom, enter `Initial publication of LPT-RC academic website`.
 6. Click **Commit changes**.
 
@@ -114,6 +115,12 @@ Whenever you want to modify texts, add research updates, or refine partnership t
 1. Open the file directly on GitHub by clicking on it, then clicking the pencil icon (**Edit this file**), or edit your local copy and re-upload.
 2. Make your edits.
 3. Click **Commit changes**. GitHub Pages will automatically refresh the published site within 60 seconds.
+
+#### Updating a Project in `projects.html`
+All ten research projects are stored directly in `projects.html` inside `<article class="project-entry" id="lpt-NN" data-group="...">` blocks (the HTML is the single source of truth; counts and filters update automatically in `script.js`):
+1. **Edit a project's wording or question:** Locate the matching `id="lpt-NN"` article and edit its `<h4 class="project-title">`, `<p class="project-question">`, or `<dl class="project-dl">` entries (`Approach`, `Proposed contribution`, `First output`).
+2. **Update a project's stage:** Change the text inside `<span class="project-stage">...</span>` (e.g. `Study design`, `Materials review`). If a project moves between the `Pilot`, `Exploratory`, and `Future` groups, move the entire `<article>` element into the target `.project-group` container and update its `data-group` attribute to match (`pilot`, `exploratory`, or `future`).
+3. **Update a project's email link:** Inside `.project-actions`, update the `mailto:` link so its visible label reads `Email about LPT-NN` and its URL-encoded `subject` matches `LPT-RC | LPT-NN | [Project title]` (for example, encode spaces as `%20`, `|` as `%7C`, `?` as `%3F`, `,` as `%2C`, and `–` as `%E2%80%93`).
 
 ---
 

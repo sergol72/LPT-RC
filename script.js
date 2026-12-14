@@ -5,26 +5,51 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Navigation Toggle
+  // Mobile Navigation Toggle (kept in sync with @media (max-width: 1120px) in styles.css)
   const toggleBtn = document.querySelector('.mobile-menu-toggle');
   const primaryNav = document.querySelector('.primary-nav');
+  const mobileMediaQuery = window.matchMedia('(max-width: 1120px)');
 
   if (toggleBtn && primaryNav) {
+    function closeMobileMenu() {
+      primaryNav.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
     toggleBtn.addEventListener('click', () => {
       const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', !isExpanded);
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
       primaryNav.classList.toggle('is-open');
     });
 
     // Close mobile nav when clicking a link
     primaryNav.querySelectorAll('.nav-link, .header-cta-btn').forEach(link => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 1080) {
-          primaryNav.classList.remove('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
+        if (mobileMediaQuery.matches || window.getComputedStyle(toggleBtn).display !== 'none') {
+          closeMobileMenu();
         }
       });
     });
+
+    // Close mobile nav with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        closeMobileMenu();
+        toggleBtn.focus();
+      }
+    });
+
+    // Reset menu state when returning to desktop width
+    const handleBreakpointChange = (e) => {
+      if (!e.matches) {
+        closeMobileMenu();
+      }
+    };
+    if (typeof mobileMediaQuery.addEventListener === 'function') {
+      mobileMediaQuery.addEventListener('change', handleBreakpointChange);
+    } else if (typeof mobileMediaQuery.addListener === 'function') {
+      mobileMediaQuery.addListener(handleBreakpointChange);
+    }
   }
 
   // Placeholder Handling according to Specification Section 10:
@@ -47,19 +72,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 3. Concept Note PDF Availability Check
+  // Never disable a valid relative download on file:// previews, failed network probes,
+  // or servers that do not support HEAD (e.g. HTTP 405/501). Only disable on explicit 404/410.
+  const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
   const conceptNoteLinks = document.querySelectorAll('a[href*="LPT_RC_University_Concept_Note_v0.3.pdf"], a[href*="Concept_Note"]');
-  conceptNoteLinks.forEach(link => {
-    // Test if file is available; if not or if marked inactive, style disabled
-    fetch(link.getAttribute('href'), { method: 'HEAD' })
-      .then(response => {
-        if (!response.ok) {
-          disableConceptNoteLink(link);
-        }
-      })
-      .catch(() => {
-        disableConceptNoteLink(link);
-      });
-  });
+  if (isHttpOrigin && typeof window.fetch === 'function') {
+    conceptNoteLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      fetch(href, { method: 'HEAD' })
+        .then(response => {
+          if (response.status === 404 || response.status === 410) {
+            disableConceptNoteLink(link);
+          }
+        })
+        .catch(() => {
+          // Leave valid relative download link active if the probe fails
+        });
+    });
+  }
 
   function disableConceptNoteLink(link) {
     link.classList.add('btn-disabled');
@@ -410,5 +441,128 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize with Phase 1
     setActivePhase(1);
+  }
+
+  // 5. Research Projects Directory Filter & Deep-Link Hash Handling (projects.html)
+  const filterBar = document.getElementById('project-filter-bar');
+  const projectGroups = document.querySelectorAll('.project-group');
+  const projectEntries = document.querySelectorAll('.project-entry');
+
+  if (filterBar && projectGroups.length > 0 && projectEntries.length > 0) {
+    const filterButtons = filterBar.querySelectorAll('.filter-btn');
+    const filterCount = document.getElementById('project-filter-count');
+    const totalProjects = projectEntries.length;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeFilter = 'all';
+
+    // Reveal progressive filter controls now that JavaScript is active
+    filterBar.hidden = false;
+
+    const filterLabels = {
+      all: 'All projects',
+      pilot: 'Pilot',
+      exploratory: 'Exploratory',
+      future: 'Future'
+    };
+
+    function clearTargetedHighlight() {
+      projectEntries.forEach(entry => entry.classList.remove('is-targeted'));
+    }
+
+    function applyFilter(filterKey, options = {}) {
+      const { clearStaleHash = true } = options;
+      activeFilter = filterKey;
+
+      filterButtons.forEach(btn => {
+        const isSelected = btn.getAttribute('data-filter') === filterKey;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      let visibleCount = 0;
+      projectGroups.forEach(group => {
+        const groupKey = group.getAttribute('data-group');
+        const showGroup = filterKey === 'all' || groupKey === filterKey;
+        group.hidden = !showGroup;
+        if (showGroup) {
+          visibleCount += group.querySelectorAll('.project-entry').length;
+        }
+      });
+
+      if (filterCount) {
+        const suffix = filterKey === 'all' ? '' : ` (${filterLabels[filterKey] || filterKey})`;
+        const noun = visibleCount === 1 ? 'project' : 'projects';
+        filterCount.textContent = `Showing ${visibleCount} of ${totalProjects} ${noun}${suffix}`;
+      }
+
+      // If a filter hides the currently targeted #lpt-NN project, clear that stale hash
+      // without creating an unnecessary browser history entry.
+      if (clearStaleHash && /^#lpt-\d{2}$/i.test(window.location.hash)) {
+        const currentId = window.location.hash.slice(1).toLowerCase();
+        const targetEntry = document.getElementById(currentId);
+        const parentGroup = targetEntry ? targetEntry.closest('.project-group') : null;
+        if (parentGroup && parentGroup.hidden) {
+          clearTargetedHighlight();
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+      }
+    }
+
+    function revealAndOpenProjectByHash(hash, isInitialLoad = false) {
+      if (!hash || !/^#lpt-\d{2}$/i.test(hash)) {
+        clearTargetedHighlight();
+        return;
+      }
+
+      const targetId = hash.slice(1).toLowerCase();
+      const targetEntry = document.getElementById(targetId);
+      if (!targetEntry) return;
+
+      const parentGroup = targetEntry.closest('.project-group');
+      if (parentGroup && parentGroup.hidden) {
+        applyFilter('all', { clearStaleHash: false });
+      }
+
+      const details = targetEntry.querySelector('details.project-details');
+      if (details) {
+        details.open = true;
+      }
+
+      clearTargetedHighlight();
+      targetEntry.classList.add('is-targeted');
+
+      const behavior = isInitialLoad || reducedMotionQuery.matches ? 'auto' : 'smooth';
+      window.requestAnimationFrame(() => {
+        targetEntry.scrollIntoView({ behavior, block: 'start' });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterKey = btn.getAttribute('data-filter') || 'all';
+        applyFilter(filterKey, { clearStaleHash: true });
+      });
+    });
+
+    // Support clicking an in-page link to a project whose hash is already active
+    document.querySelectorAll('a[href^="#lpt-"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        if (href && href.toLowerCase() === window.location.hash.toLowerCase()) {
+          revealAndOpenProjectByHash(href, false);
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      revealAndOpenProjectByHash(window.location.hash, false);
+    });
+
+    // Initialize with all ten projects visible, then apply any initial project hash
+    applyFilter(activeFilter, { clearStaleHash: false });
+    if (window.location.hash) {
+      revealAndOpenProjectByHash(window.location.hash, true);
+    }
   }
 });

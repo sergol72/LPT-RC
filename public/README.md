@@ -82,6 +82,7 @@ To host the website under `https://lpt-research.github.io/`:
 3. Click the **Add file** button near the top right, then select **Upload files**.
 4. Drag and drop all the files from this folder directly into GitHub:
    - `index.html` (must be at the root of the repository)
+   - `projects.html` (root-level research project directory)
    - `styles.css`
    - `script.js`
    - `favicon.svg`
@@ -89,7 +90,7 @@ To host the website under `https://lpt-research.github.io/`:
    - `robots.txt`
    - `sitemap.xml`
    - `README.md`
-   - `assets/` folder (containing `LPT_RC_University_Concept_Note_v0.3.pdf`)
+   - `assets/` folder (containing `LPT_RC_University_Concept_Note_v0.3.pdf` and `Sergey_Golubkov_Academic_CV.pdf`)
 5. In the commit message box at the bottom, enter `Initial publication of LPT-RC academic website`.
 6. Click **Commit changes**.
 
@@ -115,6 +116,12 @@ Whenever you want to modify texts, add research updates, or refine partnership t
 2. Make your edits.
 3. Click **Commit changes**. GitHub Pages will automatically refresh the published site within 60 seconds.
 
+#### Updating a Project in `projects.html`
+All ten research projects are stored directly in `projects.html` inside `<article class="project-entry" id="lpt-NN" data-group="...">` blocks (the HTML is the single source of truth; counts and filters update automatically in `script.js`):
+1. **Edit a project's wording or question:** Locate the matching `id="lpt-NN"` article and edit its `<h4 class="project-title">`, `<p class="project-question">`, or `<dl class="project-dl">` entries (`Approach`, `Proposed contribution`, `First output`).
+2. **Update a project's stage:** Change the text inside `<span class="project-stage">...</span>` (e.g. `Study design`, `Materials review`). If a project moves between the `Pilot`, `Exploratory`, and `Future` groups, move the entire `<article>` element into the target `.project-group` container and update its `data-group` attribute to match (`pilot`, `exploratory`, or `future`).
+3. **Update a project's email link:** Inside `.project-actions`, update the `mailto:` link so its visible label reads `Email about LPT-NN` and its URL-encoded `subject` matches `LPT-RC | LPT-NN | [Project title]` (for example, encode spaces as `%20`, `|` as `%7C`, `?` as `%3F`, `,` as `%2C`, and `–` as `%E2%80%93`).
+
 ---
 
 ### 8. Checking for Broken Links
@@ -139,8 +146,8 @@ Before making public announcements or modifying texts, ensure that none of the f
 2. **Distinguish Formal Entailment from Psychological Validation:**
    - The formal count of 28 relations (12 1D + 12 2D + 4 3D) does NOT prove that there are 28 psychologically distinct contradiction classes.
    - Do NOT describe the 28 relations as established psychological types.
-   - Do NOT describe the eight ideal configurations as fixed personality types.
-   - Do NOT describe the eight manifestations as "eight validated components".
+   - Generativity III proposes eight idealised whole-person configurations (one for each possible focal manifestation, with a 1–3–3–1 structural-distance pattern); do NOT describe them as empirically established categories, diagnoses, or fixed rankings of real people. The accessibility ordering is a separate, testable hypothesis.
+   - Do NOT state or imply that LPT does not propose eight configurations; preserve the distinction between: (1) eight functional manifestations, (2) eight idealised whole-person configurations, and (3) 28 pairwise structural relations.
 3. **Staged Generativities & Extensions:**
    - Clearly maintain that Generativities II–IV, developmental hypotheses, embodied/physiological claims, and DCC feasibility programmes are conditional on passing upstream decision gates.
    - Keep commercial activities (Inner Dialectica, DCC) strictly separate from the research programme.

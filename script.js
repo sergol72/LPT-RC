@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Never disable a valid relative download on file:// previews, failed network probes,
   // or servers that do not support HEAD (e.g. HTTP 405/501). Only disable on explicit 404/410.
   const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-  const conceptNoteLinks = document.querySelectorAll('a[href*="LPT_RC_University_Concept_Note_v0.3.pdf"], a[href*="Concept_Note"]');
+  const conceptNoteLinks = document.querySelectorAll('a[href*="LPT_RC_University_Concept_Note_v0.4.pdf"], a[href*="Concept_Note"]');
   if (isHttpOrigin && typeof window.fetch === 'function') {
     conceptNoteLinks.forEach(link => {
       const href = link.getAttribute('href');
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function disableConceptNoteLink(link) {
     link.classList.add('btn-disabled');
     link.setAttribute('aria-disabled', 'true');
-    link.title = 'University Concept Note v0.3 file will be available in assets/ directory upon repository setup.';
+    link.title = 'University Concept Note v0.4 file will be available in assets/ directory upon repository setup.';
   }
 
   // 4. Authentic Personality Cube Display Modes, Edge Highlighting & Click-to-Copy

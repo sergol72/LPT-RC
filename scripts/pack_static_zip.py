@@ -14,6 +14,7 @@ PUBLIC_PATH = os.path.join(ROOT_DIR, "public", ZIP_NAME)
 
 FILES_TO_INCLUDE = [
     "index.html",
+    "projects.html",
     "styles.css",
     "script.js",
     "favicon.svg",

@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
         objective: 'Objective: Preregistered core feasibility study',
         desc: 'Conducts cognitive interviews and a small preregistered feasibility study under the university’s ethics and data-governance pathway.',
         deliverables: ['Core pilot report', 'Documented revision log'],
-        gate: 'Gate 3 (Month 9–10)',
+        gate: 'Gate 3 (Month 10)',
         gateCondition: 'Clean execution, coding reliability, and initial discriminability documented.',
         cardId: 'phase-3',
         isPhase4: false

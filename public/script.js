@@ -118,6 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
       vertices.forEach(v => {
         const locus = v.getAttribute('data-locus');
         const vector = v.getAttribute('data-vector');
+        const textEl = v.querySelector('text');
+        const textX = textEl ? textEl.getAttribute('x') : null;
         const nameSpan = v.querySelector('.vertex-name');
         const vectorSpan = v.querySelector('.vertex-vector');
 
@@ -134,7 +136,9 @@ document.addEventListener('DOMContentLoaded', () => {
             vectorSpan.textContent = vector;
             vectorSpan.setAttribute('fill', '#112238');
             vectorSpan.setAttribute('font-size', '13');
+            if (textX !== null) vectorSpan.setAttribute('x', textX);
             vectorSpan.setAttribute('dx', '0');
+            vectorSpan.setAttribute('dy', '0');
           }
         } else {
           // Both
@@ -147,7 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
             vectorSpan.textContent = vector;
             vectorSpan.setAttribute('fill', '#64748b');
             vectorSpan.setAttribute('font-size', '11.5');
-            vectorSpan.setAttribute('dx', '6');
+            if (textX !== null) vectorSpan.setAttribute('x', textX);
+            vectorSpan.setAttribute('dx', '0');
+            vectorSpan.setAttribute('dy', '16');
           }
         }
       });
